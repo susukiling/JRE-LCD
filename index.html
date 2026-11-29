@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JRE-LCD | 京葉線 車内LCD再現</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/lcd.css">
+</head>
+<body>
+<main class="app">
+  <section id="viewer" class="viewer"><div id="lcd" class="lcd" aria-live="off"></div></section>
+
+  <aside class="panel">
+    <header>
+      <h1>JRE-LCD</h1>
+      <p>京葉線 E233系 更新車風 車内LCD(非公式のファン制作)</p>
+    </header>
+
+    <fieldset>
+      <legend>列車</legend>
+      <label>路線<select id="route"></select></label>
+      <label>方向<select id="dir"></select></label>
+      <label>種別<select id="type"></select></label>
+      <label>始発駅<select id="origin"></select></label>
+      <label>行先<select id="dest"></select></label>
+      <details id="customBox" hidden><summary>停車駅を選ぶ(臨時)</summary><div id="stops" class="stops"></div></details>
+    </fieldset>
+
+    <fieldset>
+      <legend>現在位置</legend>
+      <div class="row">
+        <button id="prev" type="button">◀</button>
+        <input id="step" type="range" min="0" max="0" value="0">
+        <button id="next" type="button">▶</button>
+      </div>
+      <output id="stepLabel"></output>
+    </fieldset>
+
+    <fieldset>
+      <legend>表示</legend>
+      <label>画面<select id="screen"></select></label>
+      <label>言語<select id="lang"></select></label>
+      <div class="row">
+        <label class="chk"><input id="play" type="checkbox" checked>自動切替</label>
+        <input id="interval" type="range" min="1" max="10" value="4"><output id="intervalVal"></output>
+      </div>
+      <div class="row">
+        <button id="fprev" type="button">前の画面</button>
+        <output id="frameLabel"></output>
+        <button id="fnext" type="button">次の画面</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>時刻・号車</legend>
+      <div class="row"><select id="clock"></select><input id="time" type="time"></div>
+      <label>号車<select id="car"></select></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>運行情報</legend>
+      <label class="chk"><input id="withInfo" type="checkbox">巡回に含める</label>
+      <label>見出し<input id="i_title" type="text"></label>
+      <label>本文(日本語)<textarea id="i_body" rows="3"></textarea></label>
+      <label>Line<input id="i_line" type="text"></label>
+      <label>Direction<input id="i_direction" type="text"></label>
+      <label>Status<input id="i_status" type="text"></label>
+      <label>Cause<input id="i_cause" type="text"></label>
+    </fieldset>
+
+    <div class="row"><button id="full" type="button" class="primary">全画面 (F)</button></div>
+    <p class="hint-keys">← → 位置 / Space 自動切替 / F 全画面</p>
+  </aside>
+  <button id="panelToggle" type="button" class="toggle" title="パネルの表示/非表示">⚙</button>
+</main>
+<script src="js/data.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

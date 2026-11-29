@@ -1,0 +1,155 @@
+/* ============================================================
+ * LCD 画面(1280x720 固定座標)
+ * ============================================================ */
+.lcd {
+  --lc: #c41a35;
+  --jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "IPAexGothic", sans-serif;
+  --en: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Noto Sans", sans-serif;
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden;
+  background: #ebebfa; color: #111; font-family: var(--jp); transform-origin: 0 0;
+  -webkit-font-smoothing: antialiased;
+}
+.lcd * { box-sizing: border-box; }
+
+/* ---------- ヘッダー ---------- */
+.hd { position: absolute; left: 0; top: 0; width: 1280px; height: 227px; background: #15182c; color: #f2f2fa; overflow: hidden; }
+.hd > * { position: absolute; }
+.type { left: 24px; top: 12px; width: 285px; height: 58px; background: #f1f1fb; border-radius: 8px; font-weight: 900; font-size: 54px; line-height: 58px; white-space: nowrap; overflow: hidden; }
+.type.en { font-family: var(--en); font-style: italic; font-weight: 800; font-size: 50px; }
+.type .fit { margin-left: calc((285px - var(--fitw, 0px)) / 2); }
+.dest { left: 24px; top: 93px; width: 300px; height: 100px; white-space: nowrap; }
+.dest.ja .fit { font-size: 62px; font-weight: 600; line-height: 72px; }
+.dest.ja small { position: absolute; left: 226px; top: 76px; font-size: 30px; font-weight: 600; }
+.dest.en small { display: block; font-size: 32px; font-weight: 500; line-height: 36px; margin: 6px 0 0 8px; font-family: var(--en); }
+.dest.en .fit { font-family: var(--en); font-size: 38px; font-weight: 700; letter-spacing: -.045em; line-height: 40px; margin-left: 6px; }
+.lbar { left: 332px; top: 0; width: 53px; height: 218px; background: var(--lc); }
+.pre { left: 400px; top: 12px; font-size: 38px; font-weight: 500; white-space: nowrap; }
+.pre.en { top: 8px; font-family: var(--en); font-size: 48px; font-weight: 700; letter-spacing: -.02em; }
+.badge { left: 404px; top: 100px; width: 110px; height: 113px; background: #090b18; border-radius: 16px; }
+.badge.abbr { top: 68px; height: 145px; }
+.badge em { position: absolute; left: 0; right: 0; top: 4px; text-align: center; font-style: normal; font-family: var(--en); font-weight: 800; font-size: 40px; line-height: 40px; color: #fff; }
+.badge img { position: absolute; left: 6px; bottom: 6px; width: 98px; height: 98px; display: block; }
+.badge.abbr img { bottom: 6px; }
+.stn { left: 545px; top: 74px; width: 680px; height: 156px; }
+.stn.nobadge { left: 404px; width: 960px; }
+.nm { width: 100%; height: 156px; line-height: 156px; white-space: nowrap; font-weight: 500; text-align: left; color: #f4f4fb; }
+.nm.ja { font-size: 138px; }
+.nm.ja.sp { display: flex; justify-content: space-between; margin: 0 auto; }
+.nm.ja.sp i { font-style: normal; display: block; }
+.nm.kana { font-size: 118px; }
+.nm.en { font-family: var(--en); font-size: 126px; font-weight: 700; letter-spacing: -.05em; }
+.nm .fit { margin-left: calc((100% - var(--fitw, 0px)) / 2); }
+.clk { left: 940px; top: 4px; font-family: var(--en); font-size: 54px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap; }
+.car { left: 1170px; top: 10px; width: 90px; text-align: right; }
+.car b { display: block; font-family: var(--en); font-style: italic; font-weight: 200; font-size: 68px; line-height: 68px; padding-right: 6px; }
+.car small { display: block; font-size: 22px; font-weight: 400; color: #d2d2de; line-height: 22px; margin-top: -4px; padding-right: 2px; }
+.car.en small { position: absolute; left: -70px; top: 10px; width: 95px; white-space: nowrap; text-align: right; font-family: var(--en); font-size: 20px; margin: 0; }
+
+/* ---------- コンテンツ共通 ---------- */
+.ct { position: absolute; left: 0; top: 227px; width: 1280px; height: 493px; background: #ebebfa; overflow: hidden; }
+.ct > * { position: absolute; }
+.hint { left: 0; top: 0; width: 1280px; height: 50px; line-height: 50px; text-align: center; font-size: 34px; font-weight: 600; background: #f2f2fc; }
+.hint em { font-style: normal; color: #0b8a4a; }
+.band { left: 0; top: 50px; width: 1280px; height: 42px; line-height: 42px; text-align: center; font-size: 32px; font-weight: 500; background: #c2c4e5; }
+
+/* ---------- 停車駅案内 ---------- */
+.bar, .ovs { left: 0; }
+.bn { font-family: var(--en); }
+.vn { display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-weight: 700; line-height: 1; }
+.vn i { font-style: normal; display: block; line-height: 1; }
+.vn.on { color: #0b0b12; } .vn.off { color: #9b9bab; }
+.rn { transform-origin: 0 0; transform: rotate(-50deg) translateY(-100%); white-space: nowrap; font-family: var(--en); font-weight: 800; letter-spacing: -.025em; line-height: 1.02; }
+.rn.on { color: #050508; } .rn.off { color: #9b9bab; }
+.nb { width: 40px; height: 40px; display: block; }
+.trs { width: max-content; max-width: 300px; }
+.trs.cen { transform: translateX(-50%); }
+.tr { display: flex; align-items: flex-start; gap: 5px; font-size: 17px; font-weight: 700; line-height: 1.16; margin-bottom: 3px; }
+.trs .tr span:last-child { padding-top: 1px; }
+.trs.comp { width: 270px; max-width: none; display: grid; grid-template-columns: 108px 1fr; column-gap: 3px; font-size: 11.5px; letter-spacing: -.01em; }
+.trs.comp .tr.wide { grid-column: 1 / -1; font-size: 10.5px; letter-spacing: -.03em; }
+.trs.comp .tr { font-size: 11.5px; margin-bottom: 0; height: 17px; align-items: center; white-space: nowrap; line-height: 1; }
+.sy { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 21px; height: 21px; font-size: 9px; font-weight: 800; line-height: 1; border-radius: 4px; border: 2px solid; background: #fff; font-family: var(--en); letter-spacing: -.04em; }
+.sy.circle { border: none; border-radius: 50%; }
+.sy.img { border: none; background: none; width: 22px; height: 22px; border-radius: 0; }
+.sy.img.big { width: 62px; height: 62px; }
+.sy.big { width: 62px; height: 62px; font-size: 28px; border-width: 5px; border-radius: 10px; }
+.sy.big.circle { border: none; border-radius: 50%; }
+.trs.comp .sy { width: 15px; height: 15px; font-size: 7px; }
+.trs.comp .sy.img { width: 15px; height: 15px; }
+.ft { bottom: 8px; font-size: 17px; font-weight: 500; white-space: nowrap; }
+.ft.r { right: 20px; } .ft.l { left: 70px; } .ft.en { font-family: var(--en); font-size: 16px; }
+.ovl { height: 34px; padding: 0 14px; line-height: 34px; background: #7c7d8d; color: #fff; border-radius: 6px; font-weight: 800; font-size: 20px; white-space: nowrap; font-family: var(--jp); }
+
+/* ---------- 乗換案内 ---------- */
+.tf-list { left: 0; top: 100px; width: 1280px; height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+.tf-list > * { position: relative; }
+.tf { display: flex; align-items: center; gap: 16px; }
+.tf .tx b { display: block; font-size: 56px; font-weight: 700; line-height: 1.1; }
+.tf .tx span { display: block; font-family: var(--en); font-size: 34px; font-weight: 700; line-height: 1.15; }
+
+/* ---------- 出口案内 ---------- */
+.strip { left: 0; top: 56px; width: 1280px; height: 46px; }
+.strip > * { position: absolute; }
+.cc { top: 0; height: 46px; line-height: 44px; text-align: center; font-size: 36px; font-weight: 800; font-style: italic; font-family: var(--en); background: #b5b9d9; color: #222; border: 1px solid #8f93b5; }
+.cc:first-child { border-radius: 23px 0 0 23px; }
+.cc:nth-child(10) { border-radius: 0 23px 23px 0; }
+.cc.me { background: #e5122d; color: #fff; border-color: #e5122d; }
+.arw { left: 1186px; top: 8px; width: 0; height: 0; border-left: 26px solid #111; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+.iband { left: 0; top: 112px; width: 1280px; height: 132px; background: #7b82a1; border-top: 3px dashed #f2e600; border-bottom: 3px dashed #f2e600; }
+.ic { position: absolute; width: 52px; height: 56px; background: #f3f3f8; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.ic svg { width: 44px; height: 44px; }
+.gate { top: 266px; height: 46px; background: #ece920; border: 1px solid #bcb800; text-align: center; font-size: 28px; font-weight: 700; line-height: 44px; }
+.ex-tr { left: 0; top: 342px; width: 1280px; display: flex; justify-content: center; gap: 70px; }
+.ex-tr > * { position: relative; }
+.ex-tr .e { display: flex; align-items: center; gap: 10px; }
+.ex-tr .e b { display: block; font-size: 44px; line-height: 1.1; font-weight: 700; }
+.ex-tr .e > div > span { display: block; font-size: 26px; font-weight: 700; font-family: var(--en); }
+.ex-tr .sy.big, .ex-tr .sy.img.big { width: 54px; height: 54px; font-size: 24px; }
+
+/* ---------- ドア案内 ---------- */
+.ct.door { background: linear-gradient(180deg, #8b9ad6 0%, #b3bde8 60%, #c8cff0 100%); }
+.door .t1 { left: 0; top: 26px; width: 1280px; text-align: center; font-size: 40px; font-weight: 700; color: #b3202f; }
+.door .t2 { left: 0; bottom: 30px; width: 1280px; text-align: center; font-size: 30px; font-weight: 800; font-family: var(--en); color: #b3202f; letter-spacing: .01em; }
+.stage2 { left: 0; top: 96px; width: 1280px; height: 300px; }
+.stage2 .side { position: absolute; top: 0; display: flex; align-items: center; gap: 36px; }
+.side.l { right: 50%; animation: oL 5s ease-in-out infinite; }
+.side.r { left: 50%; animation: oR 5s ease-in-out infinite; }
+@keyframes oL { 0%, 16% { transform: translateX(0); } 42%, 78% { transform: translateX(-230px); } 100% { transform: translateX(0); } }
+@keyframes oR { 0%, 16% { transform: translateX(0); } 42%, 78% { transform: translateX(230px); } 100% { transform: translateX(0); } }
+.dr { position: relative; width: 150px; height: 290px; background: linear-gradient(#4f5a98, #3a437e); border: 3px solid #cfd5f2; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
+.dr .w { position: absolute; left: 22px; right: 22px; top: 20px; height: 112px; background: #bcc6f0; border-radius: 8px; }
+.dr .hd2 { position: absolute; top: 146px; width: 8px; height: 28px; background: #d5dbf5; border-radius: 3px; }
+.side.l .hd2 { right: 10px; } .side.r .hd2 { left: 10px; }
+.ar { display: block; width: 92px; height: 62px; background: #b3202f; clip-path: polygon(0 50%, 46% 0, 46% 28%, 100% 28%, 100% 72%, 46% 72%, 46% 100%); }
+.side.r .ar { transform: scaleX(-1); }
+
+/* ---------- 始発 ---------- */
+.start .band { top: 0; height: 64px; line-height: 64px; font-size: 44px; }
+.start .a { left: 92px; top: 92px; font-size: 58px; font-weight: 600; }
+.start .box { left: 86px; top: 196px; width: 426px; height: 210px; background: #05050f; border-radius: 12px; color: #fff; text-align: center; }
+.start .box b { display: block; font-size: 110px; line-height: 128px; margin-top: 22px; font-weight: 700; white-space: nowrap; }
+.start .box b.fit { margin-left: 0; transform-origin: center center !important; }
+.start .box span { display: block; font-size: 58px; font-style: italic; font-family: var(--en); font-weight: 500; line-height: 58px; }
+.start .d { left: 556px; top: 176px; width: 700px; white-space: nowrap; }
+.start .d .fit { font-size: 100px; font-weight: 700; line-height: 130px; letter-spacing: -.02em; }
+.start .d small { font-size: 56px; font-weight: 600; margin-left: 6px; }
+.start .d .e { font-size: 58px; font-weight: 700; font-family: var(--en); letter-spacing: -.04em; line-height: 80px; margin-left: 30px; }
+.start .d .e small { font-size: 44px; font-weight: 500; margin: 0; }
+.start .d.en { font-family: var(--en); font-size: 64px; font-weight: 700; line-height: 76px; letter-spacing: -.03em; }
+.start .d.en .fit { font-size: 96px; line-height: 112px; letter-spacing: -.04em; }
+.start .box b.fit { font-family: var(--en); font-size: 92px; font-style: italic; }
+.start .a { font-family: inherit; }
+
+/* ---------- 運行情報 ---------- */
+.ct.info { background: #c9ceef; }
+.info .band { top: 0; height: 78px; line-height: 78px; background: #fdfdff; font-size: 40px; font-weight: 600; }
+.info .jp { left: 36px; top: 108px; width: 1210px; font-size: 44px; line-height: 1.5; }
+.info .jp b { display: block; font-size: 46px; font-weight: 700; margin-bottom: 6px; }
+.info .jp p { margin: 0; font-weight: 500; font-size: 44px; line-height: 1.5; }
+.info .tb { left: 72px; top: 158px; width: 1136px; border-collapse: collapse; font-family: "DejaVu Sans Mono", "Menlo", "Consolas", monospace; font-size: 36px; }
+.info .tb th, .info .tb td { height: 54px; padding: 0 20px; border: 3px solid #50537a; text-align: left; font-weight: 500; }
+.info .tb th { width: 276px; background: #9fa5c8; }
+.info .tb td { background: #fff; }
+.info .pg { right: 20px; bottom: 24px; width: 112px; height: 50px; line-height: 50px; text-align: center; font-size: 32px; background: #fff; border-radius: 8px; font-family: var(--en); }
+
+.lcd.en .tr, .tr.en { font-size: 16px; }
