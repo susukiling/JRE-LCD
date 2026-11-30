@@ -174,7 +174,7 @@
     if (!list) return '';
     const comp = list.length > 4;
     return `<div class="trs ${comp ? 'comp' : ''} ${center ? 'cen' : ''}" style="left:${x}px;top:${top}px">` +
-      list.filter(t => this_lang !== 'en' || t.en).map(t => `<div class="tr ${t.big ? 'wide' : ''}">${sym(t)}<span>${br(this_lang === 'en' ? (t.en || '') : t.ja)}</span></div>`).join('') + `</div>`;
+      list.filter(t => this_lang !== 'en' || t.en).map(t => `<div class="tr ${(t.big || (this_lang === 'en' && (t.en || '').length > 22)) ? 'wide' : ''}">${sym(t)}<span>${br(this_lang === 'en' ? (t.en || '') : t.ja)}</span></div>`).join('') + `</div>`;
   }
   let this_lang = 'ja';
 

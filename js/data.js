@@ -66,15 +66,15 @@ JRE.sotobo = X('sotobo', [
   ['katsuura',  '勝浦',     'かつうら',     'Katsuura',     111, 1]
 ]);
 
-/* ⚠ 内房線の所要分・快速停車駅は仮データ */
+/* 内房線内は全種別すべて停車。⚠ 所要分は仮データ */
 JRE.uchibo = X('uchibo', [
-  ['hamano',     '浜野',   'はまの',     'Hamano',     49, 0],
-  ['yawatajuku', '八幡宿', 'やわたじゅく','Yawatajuku', 52, 0],
+  ['hamano',     '浜野',   'はまの',     'Hamano',     49, 1],
+  ['yawatajuku', '八幡宿', 'やわたじゅく','Yawatajuku', 52, 1],
   ['goi',        '五井',   'ごい',       'Goi',        56, 1],
-  ['anegasaki',  '姉ケ崎', 'あねがさき', 'Anegasaki',  60, 0],
-  ['nagaura',    '長浦',   'ながうら',   'Nagaura',    63, 0],
+  ['anegasaki',  '姉ケ崎', 'あねがさき', 'Anegasaki',  60, 1],
+  ['nagaura',    '長浦',   'ながうら',   'Nagaura',    63, 1],
   ['sodegaura',  '袖ケ浦', 'そでがうら', 'Sodegaura',  66, 1],
-  ['iwane',      '巌根',   'いわね',     'Iwane',      69, 0],
+  ['iwane',      '巌根',   'いわね',     'Iwane',      69, 1],
   ['kisarazu',   '木更津', 'きさらづ',   'Kisarazu',   73, 1],
   ['kimitsu',    '君津',   'きみつ',     'Kimitsu',    77, 1]
 ]);
@@ -86,14 +86,24 @@ JRE.routes = {
 };
 
 /* ---- 種別 --------------------------------------------------
- * stops: 停車判定 / tf: 所要分の係数 / color: 種別文字色
- * ⚠ 通勤快速の停車駅は快速と同じ仮設定
+ * stops: 停車判定 / tf: 所要分の係数 / adj: 駅ごとの所要分補正(分) / color: 種別文字色
+ * 快速は東京〜蘇我 約45分、各駅停車は約49〜55分(係数1.15)、
+ * 通勤特快は約37分、大網特快は大網まで約55分(⚠ 区間配分は仮)
  * ---------------------------------------------------------- */
+const KEIYO_ONLY = (s, ids) => ids.includes(s.id);
 JRE.types = {
-  local:    { ja: '各駅停車', en: 'Local',            color: '#1b1b24', tf: 1.15, stops: () => true },
-  rapid:    { ja: '快　速',   en: 'Rapid',            color: '#2bc12b', tf: 1,    stops: s => s.rapid },
-  commuter: { ja: '通勤快速', en: 'Commuter Rapid',   color: '#e8780f', tf: 1,    stops: s => s.rapid },
-  custom:   { ja: '臨　時',   en: 'Special',          color: '#7a29c9', tf: 1.05, stops: null }
+  local:    { ja: '各駅停車', en: 'Local',    color: '#1b1b24', tf: 1.15, stops: () => true },
+  rapid:    { ja: '快　速',   en: 'Rapid',    color: '#2bc12b', tf: 1,    stops: s => s.rapid },
+  /* 東京・八丁堀・新木場・蘇我(蘇我以遠は快速と同じ) */
+  commuter: { ja: '通勤特快', en: 'Commuter Special Rapid', color: '#e8501b', tf: 1,
+              stops: s => s.seg === 'keiyo' ? KEIYO_ONLY(s, ['tokyo', 'hatchobori', 'shinkiba', 'soga']) : s.rapid,
+              adj: s => (s.t >= 45 ? -8 : s.id === 'shinkiba' ? -1 : 0) },
+  /* 東京・八丁堀・新木場・舞浜・南船橋・蘇我・誉田・大網 */
+  oami:     { ja: '大網特快', en: 'Ōami Special Rapid', color: '#c0392b', tf: 1,
+              stops: s => s.seg === 'keiyo' ? KEIYO_ONLY(s, ['tokyo', 'hatchobori', 'shinkiba', 'maihama', 'minamifunabashi', 'soga'])
+                        : s.seg === 'sotobo' && s.t <= 64 ? KEIYO_ONLY(s, ['honda', 'oami']) : s.rapid,
+              adj: s => (s.t > 27 ? -9 : 0) },
+  custom:   { ja: '臨　時',   en: 'Special',  color: '#7a29c9', tf: 1.05, stops: null }
 };
 
 /* ---- 乗換(駅ごと)------------------------------------------

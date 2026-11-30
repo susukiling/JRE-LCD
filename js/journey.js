@@ -47,5 +47,6 @@ JRE.stepView = function (J, stepIdx) {
 
 /* 所要分: 直前駅 cur から s までの分 */
 JRE.minutes = function (J, cur, s) {
-  return Math.max(0, Math.round(Math.abs(s.t - cur.t) * J.T.tf));
+  const T = x => x.t + (J.T.adj ? J.T.adj(x) : 0);
+  return Math.max(0, Math.round(Math.abs(T(s) - T(cur)) * J.T.tf));
 };
