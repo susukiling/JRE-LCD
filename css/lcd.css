@@ -155,3 +155,6 @@
 .info .pg { right: 20px; bottom: 24px; width: 112px; height: 50px; line-height: 50px; text-align: center; font-size: 32px; background: #fff; border-radius: 8px; font-family: var(--en); }
 
 .lcd.en .tr, .tr.en { font-size: 16px; }
+
+.start .box b.fit { margin-top: 0; line-height: 210px; }
+.start .d { top: 236px; }
