@@ -128,7 +128,9 @@
 .start .a { left: 92px; top: 92px; font-size: 58px; font-weight: 600; }
 .start .box { left: 86px; top: 196px; width: 426px; height: 210px; background: #05050f; border-radius: 12px; color: #fff; text-align: center; }
 .start .box b { display: block; font-size: 110px; line-height: 128px; margin-top: 22px; font-weight: 700; white-space: nowrap; }
-.start .box b.fit { margin-left: 0; transform-origin: center center !important; }
+.start .box { text-align: left; }
+.start .box b.fit { margin-left: calc((426px - var(--fw, 0px)) / 2); transform-origin: left center !important; }
+.start .box span.fit { margin-left: calc((426px - var(--fw, 0px)) / 2); transform-origin: left center !important; white-space: nowrap; }
 .start .box span { display: block; font-size: 58px; font-style: italic; font-family: var(--en); font-weight: 500; line-height: 58px; }
 .start .d { left: 556px; top: 176px; width: 700px; white-space: nowrap; }
 .start .d .fit { font-size: 100px; font-weight: 700; line-height: 130px; letter-spacing: -.02em; }

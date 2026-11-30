@@ -46,7 +46,7 @@
   }
   function buildSelects() {
     fillSelect($('route'), Object.entries(JRE.routes).map(([k, r]) => [k, r.name]), S.route);
-    fillSelect($('dir'), [['down', '下り(東京 → 蘇我方面)'], ['up', '上り(蘇我方面 → 東京)']], S.dir);
+    fillSelect($('dir'), [['down', JRE.routes[S.route].dirs.down], ['up', JRE.routes[S.route].dirs.up]], S.dir);
     fillSelect($('type'), Object.entries(JRE.types).map(([k, t]) => [k, t.ja.replace('　', '') + ' / ' + t.en]), S.type);
     const st = stationsInDir();
     if (!st.some(s => s.id === S.origin)) S.origin = st[0].id;
