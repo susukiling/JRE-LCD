@@ -93,9 +93,9 @@ JRE.routes = {
   uchibo: { name: '京葉線 → 内房線', stations: JRE.keiyo.concat(JRE.uchibo), line: 'keiyo',
             dirs: { down: '下り(東京 → 内房線方面)', up: '上り(内房線方面 → 東京)' } },
   nishifuna_i: { name: '京葉線 → 西船橋(市川塩浜の次)', stations: JRE.keiyo.slice(0, 9).concat([NISHIFUNA(29)]), line: 'keiyo',
-            dirs: { down: '東京 → 西船橋', up: '西船橋 → 東京' } },
+            noUp: true, dirs: { down: '東京 → 西船橋', up: '' } },
   nishifuna_m: { name: '蘇我方面 → 西船橋(南船橋の次)', stations: JRE.keiyo.slice(10).reverse().concat([NISHIFUNA(19)]), line: 'keiyo',
-            dirs: { down: '蘇我 → 西船橋', up: '西船橋 → 蘇我' } }
+            noUp: true, dirs: { down: '蘇我 → 西船橋', up: '' } }
 };
 
 /* ---- 種別 --------------------------------------------------

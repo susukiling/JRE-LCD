@@ -46,7 +46,8 @@
   }
   function buildSelects() {
     fillSelect($('route'), Object.entries(JRE.routes).map(([k, r]) => [k, r.name]), S.route);
-    fillSelect($('dir'), [['down', JRE.routes[S.route].dirs.down], ['up', JRE.routes[S.route].dirs.up]], S.dir);
+    if (JRE.routes[S.route].noUp) S.dir = 'down';
+    fillSelect($('dir'), JRE.routes[S.route].noUp ? [['down', JRE.routes[S.route].dirs.down]] : [['down', JRE.routes[S.route].dirs.down], ['up', JRE.routes[S.route].dirs.up]], S.dir);
     fillSelect($('type'), Object.entries(JRE.types).map(([k, t]) => [k, t.ja.replace('　', '') + ' / ' + t.en]), S.type);
     const st = stationsInDir();
     if (!st.some(s => s.id === S.origin)) S.origin = st[0].id;
