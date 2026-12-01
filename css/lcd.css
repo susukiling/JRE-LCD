@@ -155,3 +155,11 @@
 .info .pg { right: 20px; bottom: 24px; width: 112px; height: 50px; line-height: 50px; text-align: center; font-size: 32px; background: #fff; border-radius: 8px; font-family: var(--en); }
 
 .lcd.en .tr, .tr.en { font-size: 16px; }
+
+/* 発車前: 行先ブロックを黒枠右の領域(680〜1200)の中央に配置 */
+.start .d { left: 680px; width: 520px; top: 196px; height: 210px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.start .d .fit { line-height: 120px; }
+.start .d .e { margin-left: 0; line-height: 70px; }
+.start .d { flex-direction: row; flex-wrap: wrap; align-content: center; align-items: baseline; }
+.start .d .e { flex-basis: 100%; text-align: center; }
+.start .d small:not(.e small) { margin-left: 8px; }

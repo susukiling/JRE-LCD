@@ -317,7 +317,7 @@
     }
     return `<div class="ct start"><div class="band">発車までしばらくお待ちください</div><div class="a">この電車は</div>` +
       `<div class="box"><b class="fit" data-max="380">${esc(T.ja)}</b><span class="fit" data-max="400">${esc(T.en)}</span></div>` +
-      `<div class="d"><span class="fit" data-max="470">${esc(dest.ja)}</span><small>ゆき</small>` +
+      `<div class="d"><span class="fit" data-max="380">${esc(dest.ja)}</span><small>ゆき</small>` +
       `<div class="e"><small>for</small> ${esc(flat(dest.en))}</div></div></div>`;
   }
 
@@ -391,6 +391,7 @@
       if (k < 1) el.style.transform = `scaleX(${k})`;
       el.parentElement.style.setProperty('--fitw', (w * k) + 'px');
       el.style.setProperty('--fw', (w * k) + 'px');
+      el.style.marginRight = el.matches('.start .d > .fit') ? (-(w - w * k)) + 'px' : '';
     });
   };
 })();
