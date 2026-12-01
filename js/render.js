@@ -359,6 +359,7 @@
 
   JRE.langsFor = function (v, screen) {
     if (screen === 'info') return [['ja', 1], ['en', 2]];
+    if (screen === 'start') return [['ja', 1]];
     if (v.phase === 'next' && screen !== 'door') return [['ja', 1], ['kana', 1], ['en', 1]];
     return [['ja', 1], ['en', 1]];
   };
